@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matt Orbita portfolio</title>
+<meta name="claude:search" content="Personal portfolio website for a game developer. The top of the page is a small playable side-scrolling level where a walking game controller passes five landmarks and jumps for stars. Below are seven games with gameplay clips and cover art, illustrated project write-ups, a student game club section and contact links. Sunset coral, blue and yellow, with a night version.">
+<meta name="description" content="Games and simulators by Matt Orbita, a computer science senior at Cal State Long Beach aiming for a game development role."><meta property="og:title" content="Matt Orbita, game developer"><meta property="og:description" content="Games and simulators by Matt Orbita, a computer science senior at Cal State Long Beach aiming for a game development role.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#180c24);--ink:light-dark(#2a1038,#fff0e8);--soft:light-dark(#66506f,#cdb6cf);--sky1:light-dark(#ff9584,#1d1246);--sky2:light-dark(#ffdcb8,#8a3670);--ground:light-dark(#2a1038,#0f0718);--blue:#2340d6;--sun:#ffd91f;--link:light-dark(#2340d6,#ffd91f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,46px)}p{margin:0;max-width:62ch}a{color:var(--link)}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:linear-gradient(var(--sky1),var(--sky2) 88%)}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;padding-top:10px}nav a{color:var(--ink);font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 48px;padding-top:clamp(14px,3vw,34px)}
+h1{font-size:clamp(38px,6vw,52px)}.intro p{max-width:46ch;font-size:18px;font-weight:600}
+#stage{display:block;width:100%;height:clamp(290px,46vh,430px);cursor:pointer;touch-action:manipulation;outline-offset:-4px}
+.hud{background:var(--ground);color:#fff0e8}
+.hud .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-block:14px 18px}
+#say{flex:1 1 300px;min-height:78px}#say b{display:block;font-size:19px}#say a{color:var(--sun);font-weight:600}
+.pad{display:flex;gap:8px;align-items:center}.pad span{margin-right:8px;font-weight:600;font-variant-numeric:tabular-nums}
+.pad button{min-width:52px;height:48px;border:0;border-radius:10px;background:var(--sun);color:#2a1038;font:800 16px Figtree,sans-serif;padding:0 14px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.pad button:active{transform:translateY(2px)}
+</style>
+<header id="top">
+<nav class="in" aria-label="Main"><a href="#games">Games</a><a href="#projects">Projects</a><a href="#club">Game club</a><a href="#contact">Contact</a></nav>
+<div class="in intro"><h1>Matt Orbita</h1><p>I make games and simulators. I’m a computer science senior at Cal State Long Beach, graduating spring 2027 and aiming for a game development role.</p></div>
+<canvas id="stage" tabindex="0" role="img" aria-label="A small playable level. A walking game controller passes five landmarks, for the games, projects and club described below."></canvas>
+<div class="hud"><div class="in"><div id="say" aria-live="polite"><b>Take a walk through my work</b>Use the arrow keys and space, tap the scene, or just scroll down.</div>
+<div class="pad"><span id="stars">0 of 5 stars</span><button id="bl" aria-label="Walk left">◀</button><button id="br" aria-label="Walk right">▶</button><button id="bj">Jump</button></div></div></div>
+</header>
+
+<main>
+<style>
+#games{padding-top:clamp(44px,6vw,84px)}#games>p{margin-top:12px}
+#grid{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(28px,3.4vw,46px) clamp(16px,2.4vw,32px)}
+#grid li{grid-column:span 2}#grid li:nth-child(-n+2),#grid li:nth-child(n+6){grid-column:span 3}
+#grid canvas,.art{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;transition:transform .2s;background:var(--ground)}#grid li:nth-child(-n+2) .art{aspect-ratio:16/10}#grid li:nth-child(n+6) :is(canvas,.art){aspect-ratio:16/10}#grid a:hover :is(canvas,.art){transform:translateY(-4px)}
+#grid a{color:inherit;text-decoration:none;display:block}#grid h3{margin:16px 0 6px;font-size:clamp(20px,2.1vw,26px)}#grid a:hover h3{text-decoration:underline}
+#grid .role{font-weight:800;margin-top:8px}#grid .made{margin-top:4px}
+@media(max-width:860px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#grid li,#grid li:nth-child(n){grid-column:auto}#grid li:last-child{grid-column:1/-1}}
+@media(max-width:540px){#grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="games" class="in"><h2>Games</h2><p>Most are on itch.io, where I post as <a href="https://mattvos.itch.io">MattVos</a>, and most of those started at a game jam. Click any game to get it.</p>
+<ul id="grid">
+<li><a href="https://drive.google.com/file/d/1aNrbFOOuSCB_G0H_sA6BEhvttVyvvazr/view?usp=sharing"><video class="art" src="media/artificial-birth.mp4" poster="media/artificial-birth.jpg" muted loop playsinline preload="metadata" aria-label="Gameplay: a long-haired fighter leaps around a giant flying beetle in a red cavern"></video><h3>Artificial Birth</h3><p>A 2D metroidvania set in a universe where the artificial and natural collide. Explore the world with your trusty blade and lasso as you discover your abilities and, moreover, the very reason for your existence.</p><p class="role">Co-director and lead programmer</p><p class="made">Unity, team of about five. Windows demo, download from Google Drive.</p></a></li>
+<li><a href="https://carry-on.itch.io/lethal-laser-tag"><img class="art" src="media/lethal-laser-tag.png" alt="Lethal Laser Tag cover art: a black laser pistol on red" width="630" height="500"><h3>Lethal Laser Tag</h3><p>Multiplayer laser tag with a bomb timer. Whoever is “it” at zero blows up, and rounds repeat until one player is left.</p><p class="role">Gameplay programmer: most of the gameplay</p><p class="made">Unity, team of three. VGDA Spring ’25 Game Jam.</p></a></li>
+<li><a href="https://diamernd.itch.io/executioners-gauntlet"><video class="art" src="media/executioners-gauntlet.mp4" poster="media/executioners-gauntlet.jpg" muted loop playsinline preload="metadata" aria-label="Gameplay: a cloaked executioner jumps between floating cloud platforms and slashes at red birds"></video><h3>Executioners Gauntlet</h3><p>A 2D action platformer prototype: one executioner against a run of artificial beings.</p><p class="role">Programmed player movement and combat with enemies</p><p class="made">Unity, team of four.</p></a></li>
+<li><a href="https://mattvos.itch.io/expedition-ip"><img class="art" src="media/expedition-ip.png" alt="Expedition IP cover art: game characters standing as board pieces" width="315" height="250"><h3>Expedition IP</h3><p>A board game pawn wakes up and fights its way to its owner. Turn-based combat with dodges and parries, in the spirit of Expedition 33.</p><p class="role">Team lead. Built the battle system, turn order, parries, battle UI, and the Obi-Wan Kenobi and Leon Kennedy boss fights</p><p class="made">Unity, team of five, playable in the browser. Built in a week for the GameDev.tv Game Jam 2025.</p></a></li>
+<li><a href="https://mattvos.itch.io/bug-bounty-garden"><img class="art" src="media/bug-bounty.png" alt="Bug Bounty cover art: a cat gardener in overalls beside a shop" width="315" height="250"><h3>Bug Bounty</h3><p>A cozy gardening tycoon. Grow flowers, catch the bugs they attract and sell them for rarer seeds.</p><p class="role">Project lead and level designer</p><p class="made">Team of nine from three colleges. Very Spring Game Jam.</p></a></li>
+<li><a href="https://mattvos.itch.io/bean"><canvas data-d="bean"></canvas><h3>Base of Beans</h3><p>Top-down tower defense where you are the bean. Eating makes you bigger, and every tower is built out of your own body.</p><p class="role">Team lead</p><p class="made">Team of five. VGDA Fall ’24 Game Jam.</p></a></li>
+<li><a href="https://frooh.itch.io/aqua-ring"><img class="art" src="media/aqua-ring.png" alt="Aqua Ring title screen, lettering under water" width="630" height="500"><h3>Aqua Ring</h3><p>The one-button water toy from childhood, on a computer. Puff water and land the ring on the spike.</p><p class="made">Team of five.</p></a></li>
+</ul></section>
+
+<style>
+#projects{padding-block:clamp(44px,6vw,84px)}
+article{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;margin-top:clamp(36px,5vw,68px)}
+article:nth-of-type(even) canvas{order:2}
+article canvas{width:100%;height:clamp(240px,30vw,370px);border-radius:14px;display:block}
+h3{font-size:clamp(23px,2.7vw,31px);margin-bottom:12px}
+article p+p{margin-top:12px}.made{color:var(--soft)}
+@media(max-width:680px){article{grid-template-columns:minmax(0,1fr)}article:nth-of-type(even) canvas{order:0}}
+</style>
+<section id="projects" class="in"><h2>Other projects</h2>
+<article id="sim"><canvas data-d="sim"></canvas><div><h3>Flying car flight simulator</h3><p>My campus job at Cal State Long Beach: a flight simulator built from scratch to test whether flying cars are actually feasible.</p></div></article>
+<article id="horror"><canvas data-d="horror"></canvas><div><h3>Minos</h3><p>A horror game set in a maze that is generated fresh each time, a can of spray paint to mark where you have been, and something that chases you through it.</p><p>It takes cues from the Backrooms, Nextbot games and Puppet Combo’s Nun Massacre.</p><p class="made">In development for PC. Made in Unity. Working title.</p></div></article>
+<article id="quickbits"><canvas data-d="quickbits"></canvas><div><h3>Quick Bits</h3><p>An app that swaps scrolling for attention training: play short mini-games to earn back your social media screen time.</p><p>I built the home screen, the tab navigation and the offline saving.</p><p class="made">Senior capstone, team of five. Made in Unity.</p></div></article>
+</section>
+
+<style>
+#club{background:var(--blue);color:#fff;scroll-margin:0}
+#club .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,60px);align-items:center;padding-block:clamp(40px,5vw,72px)}
+#club canvas{width:100%;height:clamp(260px,32vw,390px);display:block}
+#club p{margin-top:14px}#club ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}#club li{padding-left:28px;position:relative}#club li::before{content:"★";color:var(--sun);position:absolute;left:0}
+@media(max-width:680px){#club .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="club"><div class="in"><div><h2>Video Game Development Association</h2><p>I was an officer of Cal State Long Beach’s game development club for two years and co-president for a year and a half, until I stepped down in December 2026. We got students making games, showing them and meeting people who do it for a living.</p><ul><li>In-person game jams, including a 24-hour one</li><li>Workshops: Intro to Game Dev, Unity and PICO-8</li><li>Student showcases and alumni panels</li></ul></div><canvas data-d="club"></canvas></div></section>
+
+<style>
+#contact{background:linear-gradient(var(--sky1),var(--sky2));padding-block:clamp(44px,6vw,80px)}
+#contact p{margin-top:14px;font-size:18px;font-weight:600}
+#links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}#links a{background:var(--ground);color:#fff;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:10px;min-height:48px}
+footer{background:var(--ground);color:#e6d3e4;padding-block:20px}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}footer a{color:var(--sun)}
+</style>
+<section id="contact"><div class="in"><h2>Get in touch</h2><p>I’m aiming for a game development role after I graduate in spring 2027, and I’m open to general software engineering too.</p><div id="links"></div></div></section>
+</main>
+<footer><div class="in"><span>Matt Orbita, Long Beach, California</span><a href="#top">Back to the level</a></div></footer>
+
+<script>
+{
+/* Paste your links here. Empty ones stay hidden. */
+const LINKS={itch:'https://mattvos.itch.io',github:'https://github.com/MattOrbita',linkedin:'https://www.linkedin.com/in/matt-orbita/',resume:'https://docs.google.com/document/d/1ppglSouZ5vJ5KCQu3nybFEj-bzZ4MZ5WM3vuux0Xni4/edit?usp=sharing',email:'mattorbita246@gmail.com'};
+
+const names={itch:'itch.io',github:'GitHub',linkedin:'LinkedIn',resume:'Résumé',email:LINKS.email};
+const $=i=>document.getElementById(i),box=$('links');
+for(const k of['email','resume','linkedin','github','itch'])if(LINKS[k]){const a=document.createElement('a');a.textContent=names[k];a.href=k=='email'?'mailto:'+LINKS[k]:LINKS[k];box.append(a)}
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mq=matchMedia('(prefers-color-scheme:dark)');
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':mq.matches};
+let c,N,T=0;
+const R=(x,y,w,h,f,r=0)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};
+const C=(x,y,r,f,ry=r)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,r,ry,0,0,7);c.fill()};
+const P=(f,...p)=>{c.fillStyle=f;c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.fill()};
+const S=(d,f,s,w)=>{const p=new Path2D(d);if(f){c.fillStyle=f;c.fill(p)}if(s){c.strokeStyle=s;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.stroke(p)}};
+const W=(t,x,y,s,f)=>{c.fillStyle=f;c.font=s+'px "Dela Gothic One",Impact,sans-serif';c.textAlign='center';c.fillText(t,x,y)};
+const star=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.fill()};
+const DK='#2a1038';
+
+/* Landmarks: origin is the ground, at the centre. Light comes from the left. */
+const D={
+sim(){const b=calm?0:Math.sin(T*1.8)*5;
+ C(0,0,105,'#0003',7);R(-100,-10,200,10,'#5b3a78',3);R(-100,-10,200,4,'#8a62a8',3);for(const x of[-78,-26,26,78])R(x-10,-10,20,4,'#ffd91f');
+ c.save();c.translate(0,b-72);
+ for(const s of[-1,1]){R(s*92-4,-34,8,26,'#3a1d50',3);C(s*92,-36,calm?44:36+10*Math.abs(Math.sin(T*22+s)),'#fff9',4);C(s*92,-36,6,'#ffd91f',5);R(s*92-20,-12,40,11,'#3a1d50',5)}
+ S('M-94 -6H94',0,'#3a1d50',7);
+ S('M-84 14C-86 -8 -70 -14 -44 -16C-30 -42 -8 -46 14 -45C36 -44 46 -30 56 -15C78 -12 88 -4 86 14C84 26 70 28 50 28H-56C-74 28 -83 26 -84 14Z','#2340d6');
+ S('M-84 14C-60 18 50 18 86 12C85 26 70 28 50 28H-56C-74 28 -83 26 -84 14Z','#172b9c');
+ S('M-34 -16C-24 -36 -8 -39 4 -39V-16Z','#d6f1ff');S('M10 -39C30 -39 38 -28 45 -16H10Z','#a5d8f5');S('M-26 -18L-10 -37H-3L-19 -18Z','#fff');
+ S('M-80 0C-60 -6 -50 -8 -40 -8',0,'#6f8bff',4);C(79,2,6,'#fff3a6',5);R(-86,0,9,8,'#ff5a4a',3);S('M-44 30L-54 42H54L44 30',0,'#3a1d50',5);
+ c.restore()},
+horror(){C(0,0,92,'#0003',7);R(-84,-176,168,176,'#4a2d1d',4);R(-76,-168,152,168,'#e0bf45');
+ for(let x=-70;x<76;x+=14)R(x,-168,4,168,'#d2ae35');
+ P('#b8912a',-76,-168,-34,-118,-34,-34,-76,0);P('#947019',76,-168,34,-118,34,-34,76,0);P('#efe2ad',-76,-168,76,-168,34,-118,-34,-118);P('#8d6b32',-76,0,76,0,34,-34,-34,-34);
+ const f=calm||Math.sin(T*9)+Math.sin(T*3.7)>-1.3;P(f?'#fffef0':'#cfc28a',-24,-160,24,-160,14,-132,-14,-132);P(f?'#fffef0':'#cfc28a',-11,-127,11,-127,8,-120,-8,-120);
+ R(-34,-118,68,84,'#c9a236');R(-12,-104,46,70,'#1c0f16');
+ S('M2 -34V-72C2 -92 26 -92 26 -72V-34Z','#07030a');C(9,-74,3,'#fff');C(19,-74,3,'#fff');S('M7 -64Q14 -57 21 -64',0,'#fff',2);
+ S('M-66 -78L-46 -72M-54 -83L-45 -72L-56 -62',0,'#f0322f',5);R(-62,-68,2.5,14,'#f0322f',1);R(-53,-62,2.5,20,'#f0322f',1);
+ S('M46 -84L64 -60M63 -86L48 -58',0,'#f0322f',5);R(-88,-180,176,10,'#6b442b',3)},
+quickbits(){C(0,0,70,'#0003',7);R(-54,-190,112,190,'#1a0a24',18);R(-58,-190,112,190,'#3d2352',18);R(-51,-183,98,176,'#fff4ea',12);R(-16,-179,28,7,'#3d2352',4);
+ W('Quick Bits',-2,-152,13,DK);R(-43,-143,82,30,'#2340d6',7);R(-37,-124,70,5,'#fff5',3);const v=calm?.62:.35+.32*(1+Math.sin(T*.7));R(-37,-124,70*Math.min(v,1),5,'#ffd91f',3);C(-31,-133,4,'#fff');R(-23,-135,38,4,'#fff',2);
+ const g=[['#ff6b57',-43,-106],['#ffd91f',0,-106],['#24b3a0',-43,-66],['#b583ff',0,-66]];g.forEach(([f,x,y])=>R(x,y,39,35,f,7));
+ C(-23.5,-88,10,DK);S('M-17 -95L-11 -101',0,DK,3);C(-10,-102,3,'#fff');for(const y of[-98,-91,-84])R(8,y,y==-84?14:23,3.5,DK,2);
+ for(const[a,b]of[[-34,-59],[-23,-59],[-34,-48],[-23,-48]])R(a,b,9,9,a+b==-82?'#fff':DK,2);star(19.5,-48,11,'#fff');
+ R(-51,-25,98,18,'#f3dccb',9);[-36,-13,10,33].forEach((x,i)=>C(x-1,-16,4,i?'#b99aa8':'#2340d6'))},
+itch(){[['#ff6b57','#c43d35',-78],['#2340d6','#172b9c',0],['#24b3a0','#147b70',78]].forEach(([a,b,x],i)=>{c.save();c.translate(x,0);
+ C(0,0,40,'#0003',6);S('M34 0V-150L26 -158V0Z',b);R(-34,-160,64,160,a,5);R(-34,-160,64,26,'#ffd91f',5);W(['Shoot','Fight','Jump'][i],-2,-143,11,DK);R(-28,-128,52,48,'#160820',4);
+ if(i==0){S('M-2 -118V-112M-2 -96V-90M-16 -104H-10M6 -104H12',0,'#ff6b57',3);C(-2,-104,3,'#fff');R(-24,-86,12,4,'#24b3a0');R(8,-86,12,4,'#ffd91f')}
+ if(i==1){C(-15,-104,5,'#ffd91f');R(-20,-98,10,13,'#ffd91f',3);C(12,-106,8,'#b583ff');R(4,-100,16,15,'#b583ff',4);S('M-8 -90L2 -102',0,'#fff',2.5);R(-23,-123,18,3,'#24b3a0');R(3,-123,17,3,'#ff6b57')}
+ if(i==2){R(-28,-88,20,8,'#24b3a0');R(-6,-100,14,5,'#24b3a0');R(10,-112,14,5,'#24b3a0');R(-20,-97,6,9,'#fff',2);star(17,-118,4.5,'#ffd91f')}
+ P(b,-34,-72,30,-72,36,-56,-40,-56);C(-18,-68,4.5,'#ffd91f');R(-19.5,-66,3,6,DK);C(6,-64,3.5,'#fff');C(16,-64,3.5,'#ff9584');R(-14,-40,24,24,b,3);R(-4,-34,3,10,'#ffd91f');c.restore()})},
+club(){C(0,0,120,'#0003',7);R(-104,-176,7,176,'#3a1d50');R(97,-176,7,176,'#3a1d50');
+ S('M-112 -178H112V-140Q93 -122 74.700 -140Q56 -122 37.300 -140Q18.700 -122 0 -140Q-18.700 -122 -37.300 -140Q-56 -122 -74.700 -140Q-93 -122 -112 -140Z','#ff6b57');
+ S('M-74.700 -178H-37.300V-140Q-56 -122 -74.700 -140ZM0 -178H37.300V-140Q18.700 -122 0 -140ZM74.700 -178H112V-140Q93 -122 74.700 -140Z','#fff0e8');
+ R(-52,-120,104,40,'#ffd91f',5);W('VGDA',0,-91,27,DK);
+ R(-92,-38,184,8,'#f5c9a4',2);R(-88,-30,176,30,'#5b3a78');
+ [[-60,'#24b3a0'],[0,'#ffb09f'],[60,'#b583ff']].forEach(([x,f],i)=>{const b=calm?0:Math.abs(Math.sin(T*3+i))*2;C(x,-66-b,11,f);S(`M${x-16} -38V${-46-b}Q${x} ${-62-b} ${x+16} ${-46-b}V-38Z`,f);R(x-17,-55,34,20,'#e9e0f0',3);R(x-17,-39,34,4,'#a894b8',2);star(x,-45,4,'#2340d6')})},
+bean(){C(0,0,95,'#0003',7);S('M-62 -44C-72 -106 -22 -142 18 -124C40 -114 30 -88 48 -78C82 -62 76 -4 26 -2C-20 0 -56 -8 -62 -44Z','#b5512e');S('M-62 -44C-50 -18 0 -16 40 -30C62 -38 68 -54 62 -68C80 -40 66 -4 26 -2C-20 0 -56 -8 -62 -44Z','#8a3620');S('M-44 -84Q-34 -108 -12 -114',0,'#e58a5e',7);C(-14,-76,9,'#fff');C(16,-76,9,'#fff');C(-12,-75,4,DK);C(18,-75,4,DK);S('M-10 -52Q4 -36 20 -52Z',DK);
+ for(const x of[-106,104]){R(x-15,-52,30,52,'#b5512e',5);R(x+3,-52,12,52,'#8a3620',5);R(x-20,-64,40,16,'#e58a5e',4);C(x,-72,8,'#8a3620')}},
+};
+const stops=[
+['itch','Seven games','A blade and lasso, laser tag, tower defense and more.'],
+['sim','Flying car flight simulator','Built from scratch to test whether flying cars are feasible.'],
+['horror','Minos','A horror game: generated mazes, spray paint and something chasing you.'],
+['quickbits','Quick Bits','Mini-games that earn back your social media time.'],
+['club','Video Game Development Association','Game jams, workshops and showcases at Cal State Long Beach.']
+].map((s,i)=>({id:s[0],t:s[1],d:s[2],x:330+i*430,got:0}));
+
+const fit=(cv)=>{const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!=Math.round(w*r)||cv.height!=Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);return[w,h]};
+
+/* Project pictures reuse the landmarks */
+const back={sim:['#ffb39b','#5a2f78','#fff'],horror:['#30171f','#170a10','#4a2530'],quickbits:['#ffd91f','#e0a800','#ffe86b'],itch:['#ffc2d0','#a83a68','#ffdbe4'],bean:['#a9d86e','#6fa63b','#c4e896'],club:['#2340d6','#172b9c','#3a58f0']};
+const cards=[...document.querySelectorAll('canvas[data-d]')];
+const paint=()=>{N=dark();for(const cv of cards){const k=cv.dataset.d,[w,h]=fit(cv),b=back[k],s=Math.min(w/280,h/(cv.closest('#grid')?215:255));R(0,0,w,h,b[0]);C(w*.5,h*.86,h*.72,b[2]);R(0,h*.86,w,h*.14+1,b[1]);c.save();c.translate(w/2,h*.88);c.scale(s,s);D[k]();c.restore()}};
+
+/* The level */
+const cv=$('stage'),END=330+4*430+300,p={x:90,y:0,vx:0,vy:0,f:1},key={};let cam=0,goal=null,near=null,parts=[],seen=true,last=0;
+const jump=()=>{if(p.y>=0)p.vy=-560};
+const hero=()=>{const w=Math.abs(p.vx)>20&&p.y>=0,s=w?Math.sin(T*16)*9:0;C(p.x,0,22,'#0004',4);c.save();c.translate(p.x,p.y+(w?-Math.abs(s)*.25:0));c.scale(p.f,1);
+ S(`M-8 -16L${-8+s} -2H${-2+s}M8 -16L${8-s} -2H${14-s}`,0,DK,5);
+ S('M-20 -46H20C32 -46 36 -28 33 -18C31 -10 23 -11 18 -19H-18C-23 -11 -31 -10 -33 -18C-36 -28 -32 -46 -20 -46Z','#ffd91f',DK,3);
+ C(3,-33,5,'#fff');C(17,-33,5,'#fff');const bl=!calm&&T%3.4<.12;C(5,-33,2.6,DK,bl?.6:2.6);C(19,-33,2.6,DK,bl?.6:2.6);S('M7 -24Q11 -21 15 -24',0,DK,2);S('M-18 -37V-27M-23 -32H-13',0,DK,4);c.restore()};
+const say=s=>{if(near==s)return;near=s;const e=$('say');e.textContent='';if(!s)return void e.insertAdjacentHTML('beforeend','<b>Keep walking</b>Jump for the star at each stop.');
+ const b=document.createElement('b'),a=document.createElement('a');b.textContent=s.t;a.href='#'+(s.id=='itch'?'games':s.id);a.textContent='See the details';e.append(b,s.d+' ',a)};
+const step=dt=>{let d=(key.r?1:0)-(key.l?1:0);if(d)goal=null;else if(goal!=null){const g=goal-p.x;if(Math.abs(g)<6)goal=null;else d=Math.sign(g)}
+ p.vx+=(d*250-p.vx)*Math.min(1,dt*12);p.x=Math.max(40,Math.min(END-40,p.x+p.vx*dt));if(d)p.f=d;
+ if(p.vy||p.y<0){p.vy+=1500*dt;p.y+=p.vy*dt;if(p.y>=0){p.y=0;p.vy=0}}
+ let n=null;for(const s of stops){if(Math.abs(p.x-s.x)<130)n=s;if(!s.got&&Math.abs(p.x-(s.x-150))<34&&p.y<-48){s.got=1;const k=stops.filter(q=>q.got).length;$('stars').textContent=k+' of 5 stars';for(let i=0;i<(k==5?90:14);i++)parts.push({x:s.x-150,y:-110,a:Math.random()*300-150,b:-Math.random()*320,l:1,f:['#ffd91f','#ff6b57','#2340d6','#24b3a0'][i%4]});if(k==5)$('stars').textContent='All 5 stars!'}}
+ if(n||near)say(n);
+ parts=parts.filter(q=>(q.b+=600*dt,q.x+=q.a*dt,q.y+=q.b*dt,q.l-=dt*.7)>0)};
+const scene=()=>{N=dark();const[w,h]=fit(cv),s=h/300,vw=w/s,G=262;const tx=Math.max(0,Math.min(END-vw,p.x-vw*.36));cam=calm?tx:cam+(tx-cam)*.12;if(vw>END)cam=(END-vw)/2;
+ c.scale(s,s);
+ C(vw*.76-cam*.03,120,54,N?'#ffe9d6':'#fff3c4');if(N)C(vw*.76-cam*.03+17,110,45,'#5a2562');
+ if(N)for(let i=0;i<40;i++)C((i*137.5)%vw,(i*53)%130,i%4?.9:1.6,'#fff');
+ for(let i=0;i<9;i++){const x=i*330+60-cam*.12-(calm?0:T*3%330),y=34+(i*47)%62;for(const[a,b,r]of[[0,0,17],[20,-7,22],[44,0,16]])C(x+a,y+b,r,N?'#ffffff16':'#ffffffa0',r*.62)}
+ const far=N?'#6a2b68':'#f7a08f',mid=N?'#43205a':'#c9617a';
+ c.fillStyle=far;c.beginPath();c.moveTo(0,G);for(let x=0;x<=vw+20;x+=20){const q=x+cam*.2;c.lineTo(x,196+Math.sin(q*.009)*22+Math.sin(q*.021)*9)}c.lineTo(vw+20,G);c.fill();
+ const o=520-cam*.35;P('#2f55e8',o-120,G,o,108,o+30,G);P('#1a35b0',o,108,o+30,G,o+120,G);
+ for(let i=0;i<26;i++){const x=i*88-cam*.5+(i*37)%30,k=30+(i*29)%44;if(x<-60||x>vw+60)continue;if(i%4==1){S(`M${x} ${G}Q${x+6} ${G-60} ${x+2} ${G-104}`,0,mid,5);for(const a of[-34,-20,20,34])S(`M${x+2} ${G-104}Q${x+2+a*.6} ${G-124} ${x+2+a} ${G-104+Math.abs(a)*.4-6}`,0,mid,5)}else{R(x-26,G-k,56,k,mid);if(N)for(let j=0;j<3;j++)R(x-18+j*15,G-k+9,6,8,'#ffd91f88')}}
+ R(0,G,vw,60,N?'#0f0718':DK);R(0,G,vw,7,N?'#ff6b57':'#ff5a4a');
+ c.save();c.translate(-cam,G);
+ for(let x=20;x<END;x+=64)R(x,20,26,4,N?'#3a2350':'#57336d',2);
+ for(const q of stops){if(q.x-cam<-160||q.x-cam>vw+190)continue;c.save();c.translate(q.x,0);D[q.id]();c.restore();if(!q.got)star(q.x-150,-112+(calm?0:Math.sin(T*3+q.x)*4),13,N?'#ffd91f':'#fff')}
+ hero();for(const q of parts){c.globalAlpha=Math.max(0,q.l);R(q.x,q.y,7,7,q.f,1)}c.globalAlpha=1;c.restore()};
+const loop=t=>{const dt=Math.min(.04,(t-last)/1000);last=t;if(seen){T+=dt;step(dt);scene()}requestAnimationFrame(loop)};
+
+const map={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r'};
+addEventListener('keydown',e=>{if(!seen||e.ctrlKey||e.metaKey||e.altKey)return;const f=document.activeElement==cv;if(map[e.key]){key[map[e.key]]=1;if(e.key[0]=='A'&&e.key.length>1)e.preventDefault();if(!f&&document.activeElement==document.body)cv.focus({preventScroll:true})}else if(f&&(e.key==' '||e.key=='ArrowUp'||e.key=='w')){e.preventDefault();jump()}});
+addEventListener('keyup',e=>{if(map[e.key])key[map[e.key]]=0});addEventListener('blur',()=>{key.l=key.r=0});
+const hold=(id,k)=>{const b=$(id);b.onpointerdown=e=>{key[k]=1;b.setPointerCapture(e.pointerId)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>key[k]=0;b.onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();key[k]=1}};b.onkeyup=b.onblur=()=>key[k]=0;b.oncontextmenu=e=>e.preventDefault()};
+hold('bl','l');hold('br','r');$('bj').onpointerdown=e=>{e.preventDefault();jump()};$('bj').onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();jump()}};
+cv.onclick=e=>{const b=cv.getBoundingClientRect(),s=b.height/300,y=(e.clientY-b.top)/s;goal=(e.clientX-b.left)/s+cam;if(Math.abs(goal-p.x)<45){goal=null;jump()}};
+const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(cv);
+const ro=new ResizeObserver(()=>paint());cards.forEach(x=>ro.observe(x));
+mq.addEventListener('change',paint);const mo=new MutationObserver(paint);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+document.fonts?.load('20px "Dela Gothic One"').then(paint,()=>{});
+paint();requestAnimationFrame(loop);
+/* Clips play only while on screen, and stay still for people who prefer reduced motion */
+const vo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.25});
+document.querySelectorAll('video').forEach(v=>calm?v.controls=true:vo.observe(v));
+}
+</script>
+</body></html>
